@@ -5,14 +5,19 @@ require('dotenv').config();
 
 const app = express();
 
-// Middleware (Data exchange ko asaan banane ke liye)
+// Middleware
 app.use(cors());
 app.use(express.json()); 
 
-// Routes
+// --- ROUTES ---
+// 1. Auth Route (Login/Signup ke liye)
 app.use('/api/auth', require('./routes/auth'));
 
-// Check Route (Taake pata chale server chal raha hai)
+// 2. User Routes (Progress aur Profile ke liye)
+// NOTE: Ensure karein ke 'routes' folder mein 'userRoutes.js' file maujood hai!
+app.use('/api/users', require('./routes/userRoutes'));
+
+// Check Route
 app.get('/', (req, res) => {
     res.send("NextStep API is Running! 🚀");
 });
